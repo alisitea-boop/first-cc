@@ -1,0 +1,58 @@
+﻿══════════════════════════════════════
+  康娜告白 · 电脑版 · 部署包说明
+══════════════════════════════════════
+
+已为你打好包，任选一种方式上线即可。
+
+──────────────────────────────────────
+包里有什么
+──────────────────────────────────────
+desktop-site/
+  index.html              ← 入口页（电脑版完整互动）
+  assets/
+    kewei_dessert_theme.css
+    kanna_ref.png
+    bgm.mp3
+    voices/*.mp3          ← 16 条日语配音
+
+压缩包：
+  d:\first cc\desktop-site.zip
+  桌面\科伟哥哥-电脑版.zip   （同上，方便发送）
+
+本地文件名 love_for_kewei.html 与 index.html 内容相同，供本机双击打开。
+
+──────────────────────────────────────
+方式一：一键发布链接（推荐）
+──────────────────────────────────────
+powershell -ExecutionPolicy Bypass -File "d:\first cc\scripts\publish-desktop.ps1"
+
+成功后会给 https://xxx.tiiny.site 链接，并更新桌面「康娜告白-电脑版.url」
+
+──────────────────────────────────────
+方式二：手动上传 zip（tiiny.host）
+──────────────────────────────────────
+1. 打开 https://tiiny.host
+2. 上传「科伟哥哥-电脑版.zip」
+3. 点 Launch，获得网站链接
+
+注意：zip 根目录必须有 index.html（已包含）
+
+──────────────────────────────────────
+方式三：Netlify / Vercel / Surge
+──────────────────────────────────────
+• Netlify Drop：拖 desktop-site 文件夹到 app.netlify.com/drop
+• Surge：cd desktop-site 后 npx surge .
+• 任意静态托管：上传 desktop-site 整个文件夹
+
+──────────────────────────────────────
+仅重新打包（不上传）
+──────────────────────────────────────
+powershell -ExecutionPolicy Bypass -File "d:\first cc\scripts\package-desktop.ps1"
+
+══════════════════════════════════════
+
+──────────────────────────────────────
+最新在线链接（自动发布）
+──────────────────────────────────────
+https://harlequin-janaye-94.tiiny.site
+

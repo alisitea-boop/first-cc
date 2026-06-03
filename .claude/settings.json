@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "SessionStart": [{"matcher":"startup|resume|compact","hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" session-start","timeout":10}]}],
+    "UserPromptSubmit": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" user-prompt-submit","timeout":5}]}],
+    "PreToolUse": [
+      {"matcher":"Write|Edit","hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" check-phase-write","timeout":5,"statusMessage":"检查写入..."}]},
+      {"matcher":"Bash","hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" check-phase-test","timeout":5,"statusMessage":"检查命令..."}]}
+    ],
+    "PostToolUse": [{"matcher":"Write|Edit","hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -Command \"@{hookSpecificOutput=@{hookEventName='PostToolUse';additionalContext='已修改文件。更新 project-state.md 的 modified_files 和 last_updated。'}} | ConvertTo-Json -Compress | Write-Output\"","timeout":3,"async":true}]}],
+    "Stop": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" stop-check","timeout":8}]}],
+    "PreCompact": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" pre-compact","timeout":8}]}],
+    "SubagentStart": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" subagent-start","timeout":8}]}],
+    "SubagentStop": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" subagent-stop","timeout":8}]}],
+    "TaskCompleted": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" task-completed","timeout":5}]}],
+    "PostToolUseFailure": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" post-tool-failure","timeout":8}]}],
+    "PermissionRequest": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" permission-request","timeout":8}]}],
+    "SessionEnd": [{"hooks":[{"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" session-end","timeout":8}]}]
+  },
+  "permissions": {
+    "deny": ["Read(./.env)","Read(./.env.*)","Edit(./.env)","Edit(./.env.*)","Write(./.env)","Write(./.env.*)"],
+    "allow": [
+      "Bash(git status)","Bash(git status *)","Bash(git diff *)","Bash(git log *)","Bash(git branch)","Bash(git branch --list *)","Bash(git stash *)",
+      "Bash(python *)","Bash(py *)","Bash(python3 *)","Bash(node *)","Bash(npx *)","Bash(npm *)","Bash(ffmpeg *)","Bash(powershell *)",
+      "Bash(npm run lint *)","Bash(npm run build *)","Bash(npx eslint *)","Bash(npx tsc *)","Bash(npm test *)","Bash(npx vitest *)","Bash(npx jest *)","Bash(pytest *)",
+      "Read(*)","Glob(*)","Grep(*)"
+    ],
+    "ask": ["Bash(rm -rf *)","Bash(git push --force *)","Bash(git reset --hard *)","Bash(git branch -D *)"],
+    "defaultMode": "default"
+  },
+  "statusLine": {"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" statusline","padding":1},
+  "sandbox": {"enabled": false},
+  "env": {"SDLC_PROJECT":"true","SDLC_VERSION":"2.0.0","SDLC_CREATIVE":"true"},
+  "fileSuggestion": {"type":"command","command":"powershell -NoProfile -ExecutionPolicy Bypass -File \".claude/hooks/run-hook.ps1\" file-suggestion"},
+  "spinnerVerbs": {"mode":"append","verbs":["创作中","设计中","推理中","生图中","编码中","测试中","交付中"]},
+  "language": "zh-CN"
+}

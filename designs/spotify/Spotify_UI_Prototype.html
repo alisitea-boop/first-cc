@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotify 排行榜 UI 原型</title>
+<style>
+  :root {
+    --green: #1DB954;
+    --red: #FF4545;
+    --gold: #FFD700;
+    --panel-h: 165px;
+    --album-s: 100px;
+    --topbar-h: 44px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0c;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 30px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  .frame {
+    width: 960px; max-width: 100%;
+    aspect-ratio: 16/9;
+    background: #111;
+    border-radius: 12px; overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+    margin-bottom: 20px;
+  }
+  .mv {
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(80,40,120,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 60%, rgba(20,60,120,0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(40,80,60,0.15) 0%, transparent 40%);
+    position: relative;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: var(--topbar-h);
+    background: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.30) 100%);
+    display: flex; align-items: center;
+    padding: 0 20px;
+    gap: 10px;
+    z-index: 10;
+  }
+  .topbar .s-icon {
+    width: 24px; height: 24px; flex-shrink: 0;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .topbar .s-icon svg { display: block; }
+  .topbar .s-text {
+    font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.85);
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .topbar .s-div {
+    width: 1px; height: 14px;
+    background: rgba(255,255,255,0.15);
+  }
+  .topbar .s-sub {
+    font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.50);
+    letter-spacing: 0.5px;
+  }
+  .topbar .date-box {
+    margin-left: auto;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.04);
+    font-size: 11px; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== BOTTOM PANEL (flat) ===== */
+  .panel {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: var(--panel-h);
+    background: linear-gradient(180deg, rgba(8,8,12,0.60) 0%, rgba(8,8,12,0.94) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center;
+    padding: 0 20px;
+  }
+  .panel::before {
+    content: '';
+    position: absolute; top: 0; left: 4%; right: 4%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    opacity: 0.35;
+  }
+
+  /* ===== ALBUM ===== */
+  .album {
+    width: var(--album-s); height: var(--album-s);
+    border-radius: 8px; flex-shrink: 0;
+    background: linear-gradient(135deg, #2a1a3a, #1a2a3a);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+    margin-right: 12px;
+  }
+  .album .pl {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.08); font-size: 8px; letter-spacing: 1px;
+  }
+  .album::after {
+    content: ''; position: absolute; bottom: 0; left: 10%; right: 10%;
+    height: 2px; background: var(--green); border-radius: 1px; opacity: 0.5;
+  }
+
+  /* ===== RANK BADGE (flat) ===== */
+  .rank-badge {
+    width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+    margin-right: 10px;
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(12,12,18,0.95);
+    border: 1.5px solid rgba(255,255,255,0.08);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+  .rank-badge .ring {
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(29,185,84,0.15);
+  }
+  .rank-badge .num {
+    font-size: 20px; font-weight: 800; color: #fff;
+    line-height: 1; letter-spacing: -0.5px;
+    position: relative; z-index: 1;
+  }
+  .rank-badge .lbl {
+    font-size: 5.5px; color: rgba(29,185,84,0.45);
+    letter-spacing: 1.2px; text-transform: uppercase;
+    margin-top: 1px; position: relative; z-index: 1;
+  }
+
+  /* ===== INFO ===== */
+  .info { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .song { font-size: 26px; font-weight: 700; color: rgba(255,255,255,0.95); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+  .artist { font-size: 15px; color: rgba(255,255,255,0.50); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 7px; }
+
+  /* ===== TAGS ===== */
+  .tags { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .tag { font-size: 13px; color: rgba(255,255,255,0.50); display: flex; align-items: center; gap: 4px; }
+  .tag .d { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: var(--green); opacity: 0.35; }
+  .tag.gold { color: var(--gold); }
+  .tag.gold .d { background: var(--gold); opacity: 0.5; }
+  .rc {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 13px; font-weight: 600; color: var(--green);
+  }
+  .rc .a-up {
+    display: inline-block; width: 0; height: 0;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-bottom: 6px solid var(--green);
+  }
+
+  /* ===== STATS ===== */
+  .stats {
+    display: flex; gap: 48px; flex-shrink: 0;
+    margin-left: 24px; padding-left: 24px;
+    border-left: 1px solid rgba(255,255,255,0.05);
+  }
+  .s-item { display: flex; flex-direction: column; }
+  .s-lbl { font-size: 10px; color: rgba(255,255,255,0.30); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+  .s-val { font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.95); letter-spacing: -0.3px; line-height: 1.2; }
+  .s-chg {
+    display: flex; align-items: center; gap: 3px;
+    font-size: 13px; font-weight: 600; color: var(--green); margin-top: 2px;
+  }
+  .s-chg .a-up {
+    width: 0; height: 0;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    border-bottom: 6px solid var(--green);
+  }
+  .stats-c2 .s-val { font-size: 19px; color: rgba(255,255,255,0.55); }
+
+  /* ===== LEGEND ===== */
+  .legend-grid {
+    width: 960px; max-width: 100%;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px; margin-top: 10px;
+  }
+  .lc {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px; padding: 8px 14px;
+  }
+  .lc .n { font-size: 10px; color: rgba(255,255,255,0.3); margin-bottom: 1px; }
+  .lc .l { font-size: 13px; color: rgba(255,255,255,0.6); }
+
+  .notes {
+    width: 960px; max-width: 100%; margin-top: 16px;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 10px;
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .notes code { color: var(--green); background: rgba(29,185,84,0.06); padding: 1px 5px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="mv">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="s-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <circle cx="12" cy="12" r="12" fill="#fff"/>
+          <path fill="#1DB954" d="M12.01 2.019c-5.495 0-9.991 4.496-9.991 9.991 0 5.494 4.496 9.99 9.991 9.99 5.494 0 9.99-4.496 9.99-9.99 0-5.495-4.446-9.991-9.99-9.991zm4.595 14.436c-.199.299-.549.4-.85.201-2.349-1.45-5.296-1.75-8.793-.951-.348.102-.648-.148-.748-.449-.101-.35.149-.648.45-.749 3.795-.85 7.093-.499 9.69 1.1.35.149.4.548.251.848zm1.2-2.747c-.251.349-.7.499-1.051.249-2.697-1.646-6.792-2.148-9.939-1.148-.398.101-.85-.1-.949-.498-.101-.402.1-.852.499-.952 3.646-1.098 8.143-.548 11.239 1.351.3.149.45.648.201.998zm.099-2.799c-3.197-1.897-8.542-2.097-11.59-1.146a.938.938 0 01-1.148-.6.937.937 0 01.599-1.151c3.547-1.049 9.392-.85 13.089 1.351.449.249.599.849.349 1.298-.25.35-.849.498-1.299.248z"/>
+        </svg>
+      </div>
+      <span class="s-text">Spotify</span>
+      <span class="s-div"></span>
+      <span class="s-sub">Daily Top 50</span>
+      <span class="date-box">2024.5.16</span>
+    </div>
+
+    <!-- BOTTOM PANEL -->
+    <div class="panel">
+
+      <div class="album">
+        <div class="pl">COVER</div>
+      </div>
+
+      <div class="rank-badge">
+        <span class="ring"></span>
+        <span class="num">23</span>
+        <span class="lbl">RANK</span>
+      </div>
+
+      <div class="info">
+        <div class="song">歌名 · 标题占位</div>
+        <div class="artist">歌手名字 · Artist Name</div>
+
+        <div class="tags">
+          <span class="rc"><span class="a-up"></span>↑3</span>
+          <span class="tag"><span class="d"></span>峰值 #1</span>
+          <span class="tag"><span class="d"></span>在榜 45 天</span>
+          <span class="tag"><span class="d"></span>发行 2024.01.15</span>
+          <span class="tag gold"><span class="d"></span>冠军 30 天 👑</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="s-item">
+          <span class="s-lbl">今日播放</span>
+          <span class="s-val">1,234,567</span>
+          <span class="s-chg"><span class="a-up"></span>+5.2%</span>
+        </div>
+        <div class="s-item stats-c2">
+          <span class="s-lbl">总播放量</span>
+          <span class="s-val">99.8M</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Legend -->
+<div class="legend-grid">
+  <div class="lc"><div class="n">#1</div><div class="l">歌名</div></div>
+  <div class="lc"><div class="n">#2</div><div class="l">歌手名字</div></div>
+  <div class="lc"><div class="n">#3</div><div class="l">总播放量</div></div>
+  <div class="lc"><div class="n">#4</div><div class="l">今日播放量</div></div>
+  <div class="lc"><div class="n">#5</div><div class="l">较昨日变化 +5.2%</div></div>
+  <div class="lc"><div class="n">#6</div><div class="l">今日排名 (徽章位)</div></div>
+  <div class="lc"><div class="n">#7</div><div class="l">排名变化 ↑3</div></div>
+  <div class="lc"><div class="n">#8</div><div class="l">历史最高排名 #1</div></div>
+  <div class="lc"><div class="n">#9</div><div class="l">在榜天数 45 天</div></div>
+  <div class="lc"><div class="n">#10</div><div class="l">发行日期 2024.01.15</div></div>
+  <div class="lc"><div class="n">#11</div><div class="l">冠军天数 👑 30 天</div></div>
+</div>
+
+<div class="notes">
+  <strong>v6.2：</strong> Spotify 图标改为官方 SVG 路径 · 日期框改为胶囊圆角 border-radius: 999px
+</div>
+
+</body>
+</html>

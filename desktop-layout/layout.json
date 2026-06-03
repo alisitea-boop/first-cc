@@ -1,0 +1,70 @@
+{
+  "screen": { "width": 1920, "height": 1080 },
+  "zones": {
+    "top_primary": {
+      "label": "桌面顶部中间 · 常用",
+      "y": 40,
+      "xCenter": true,
+      "xStep": 120,
+      "iconWidth": 80
+    },
+    "left_edge": {
+      "label": "桌面最左侧",
+      "x": 24,
+      "yStart": 160,
+      "yStep": 62
+    },
+    "right_edge": {
+      "label": "桌面最右侧",
+      "x": 1856,
+      "yStart": 160,
+      "yStep": 62
+    }
+  },
+  "assignments": {
+    "top_primary": [
+      { "names": ["微信.lnk", "WeChat.lnk", "Weixin.lnk", "微信.url"] },
+      "QQ - 快捷方式.lnk",
+      "Cursor.lnk",
+      "Spotify.lnk",
+      { "names": ["Google Chrome.lnk", "Chrome.lnk", "谷歌浏览器.lnk"] }
+    ],
+    "left_edge": [
+      "剪映专业版.lnk",
+      "Adobe Photoshop 2025.lnk",
+      "Adobe Premiere Pro 2025.lnk",
+      "Adobe Lightroom Classic.lnk",
+      "CC Switch.lnk",
+      "Canva.lnk",
+      "Word.lnk",
+      "WPS Office.lnk",
+      "Microsoft Edge.lnk",
+      "Telegram.lnk",
+      "抖音.lnk"
+    ],
+    "right_edge": [
+      "Paradox Launcher v2.lnk",
+      "Crusader Kings III.url",
+      "Europa Universalis IV.url",
+      "Victoria 3.url",
+      "Stardew Valley.url",
+      "Wallpaper Engine：壁纸引擎.url",
+      "Ubisoft Connect.lnk",
+      "Rockstar Games Launcher.lnk",
+      "百度网盘.lnk",
+      "夸克.lnk",
+      "UU远程.lnk",
+      "Tor Browser.lnk",
+      "Flash中心.lnk",
+      "康娜告白-电脑版.url",
+      "康娜告白-手机版.url"
+    ],
+    "relocate_off_desktop": [
+      "全球百位著名导演0.2.docx",
+      "电脑版-部署说明.txt"
+    ]
+  },
+  "create_shortcuts": {
+    "Google Chrome.lnk": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  }
+}

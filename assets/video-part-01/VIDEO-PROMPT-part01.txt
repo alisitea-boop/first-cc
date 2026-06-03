@@ -1,0 +1,27 @@
+Wahaha AD Calcium Milk Dorm Ad — Part 1 (0:00-0:05, Shot 1 - 疲惫建立)
+================================================================================
+
+VIDEO PROMPT (paste into Runway Gen-3 / Kling / Veo / MiniMax Hailuo):
+--------------------------------------------------------------------------------
+5s cinematic shot. Chinese college dorm night, only desk lamp. Medium side 45°. Xia (19yo Chinese male, light gray/off-white hoodie, dark gray joggers, short messy black hair, dark circles under eyes, tired expression) at laptop: stares screen 2s → rubs right eye 1.5s → soft yawn 1.5s. Warm yellow lamp left-front. Keyboard ambient. Tripod locked. End on Xia slumped profile facing monitor. Photorealistic live-action, 16:9, NOT anime.
+
+CHARACTER LOCK (Xia):
+- 19yo Chinese male, ~175cm
+- Light gray/off-white hoodie, dark gray joggers, white sneakers
+- Short messy black hair, dark circles under eyes, oval face, tired expression
+- Reference: xia-character-ref.png (if available)
+
+FIRST FRAME IMAGE:
+- Use shot01-a-stare-screen.png or shot01-first-frame.jpg as image-to-video input
+
+RECOMMENDED TOOLS:
+- Runway Gen-3 Alpha Turbo (image-to-video, 5s)
+- Kling 1.6 (image-to-video, 5s)
+- Google Veo 2 (text/image-to-video)
+- MiniMax Hailuo 2.3 via video-context MCP (6s min, trim to 5s)
+
+SETTINGS:
+- Duration: 5 seconds
+- Aspect ratio: 16:9
+- Style: photorealistic live-action
+- Camera: locked tripod, medium side 45°

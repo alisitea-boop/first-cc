@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>桌面布局预览</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#1a1a1e;color:#e8e8ec;min-height:100vh;padding:20px}
+h1{font-size:18px;font-weight:600;margin-bottom:8px}
+p{font-size:13px;color:#9a9aa3;line-height:1.6;margin-bottom:16px}
+.wrap{position:relative;max-width:960px;margin:0 auto;border:2px solid #3a3a44;border-radius:12px;overflow:hidden;background:#111}
+.screen{position:relative;width:100%;aspect-ratio:16/9;background:#222 center/cover no-repeat}
+.screen.has-wallpaper{background-image:var(--wp)}
+.zone{position:absolute;border:2px dashed;border-radius:8px;font-size:10px;padding:4px 8px;background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+.zone.top{border-color:#ff9ec4;color:#ffc8e0;box-shadow:0 0 24px rgba(255,120,170,.35);font-weight:700;font-size:11px}
+.zone.left{border-color:#8ab4f8;color:#b8d4ff}
+.zone.right{border-color:#a8e6cf;color:#c8f0dc}
+.zone.bottom{border-color:#d4c4a8;color:#ede0c8}
+.top{left:6%;top:3%;width:88%;height:14%}
+.left{left:2%;top:18%;width:12%;height:55%}
+.right{right:2%;top:18%;width:12%;height:55%}
+.bottom{left:6%;bottom:4%;width:88%;height:12%}
+.legend{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px}
+.legend section{padding:12px;border-radius:10px;background:#25252b;border:1px solid #333}
+.legend h3{font-size:12px;margin-bottom:8px;color:#ff9ec4}
+.legend ul{list-style:none;padding:0}
+.legend li{padding:3px 0;color:#b8b8c0}
+.legend .top h3{color:#ff9ec4}
+input[type=file]{margin:12px 0;font-size:12px;color:#ccc}
+code{background:#333;padding:2px 6px;border-radius:4px;font-size:11px}
+</style>
+</head>
+<body>
+<h1>桌面布局预览 · 顶部常用区突出</h1>
+<p>把当前壁纸拖入下方，对照半透明分区摆放图标。应用布局请运行 <code>Apply-DesktopLayout.ps1</code>。</p>
+<input type="file" accept="image/*" id="wpIn">
+<div class="wrap">
+  <div class="screen" id="screen">
+    <div class="zone top">★ 常用区（壁纸最上方槽位）</div>
+    <div class="zone left">创作 / 办公</div>
+    <div class="zone right">游戏</div>
+    <div class="zone bottom">工具 / 网络</div>
+  </div>
+</div>
+<div class="legend">
+  <section class="top"><h3>顶部常用（大图标对齐这里）</h3><ul id="listTop"></ul></section>
+  <section><h3>左侧 · 创作</h3><ul id="listLeft"></ul></section>
+  <section><h3>右侧 · 游戏</h3><ul id="listRight"></ul></section>
+  <section><h3>底部 · 工具</h3><ul id="listBottom"></ul></section>
+</div>
+<script>
+const L={"top_primary":["Cursor","剪映专业版","Photoshop","Premiere","CC Switch","Spotify","Edge"],"left_work":["Lightroom","Canva","Word","WPS","Spotify_UI_Kit"],"right_games":["Paradox","CK3","EU4","Victoria 3","Stardew","Wallpaper Engine","Ubisoft","Rockstar"],"bottom_utils":["Telegram","QQ","抖音","百度网盘","夸克","UU远程","Tor","Flash中心"]};
+[["listTop","top_primary"],["listLeft","left_work"],["listRight","right_games"],["listBottom","bottom_utils"]].forEach(([id,k])=>{
+  document.getElementById(id).innerHTML=L[k].map(n=>`<li>${n}</li>`).join("");
+});
+document.getElementById("wpIn").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader(); r.onload=()=>{document.getElementById("screen").style.setProperty("--wp",`url(${r.result})`);document.getElementById("screen").classList.add("has-wallpaper")}; r.readAsDataURL(f);
+};
+</script>
+</body>
+</html>

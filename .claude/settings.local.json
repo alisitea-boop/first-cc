@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__filesystem__get_file_info",
+      "mcp__filesystem__read_media_file",
+      "mcp__filesystem__list_allowed_directories",
+      "mcp__gemini__gemini_multimodal_query",
+      "mcp__user-pictify__*",
+      "mcp__user-devsigner__*",
+      "mcp__user-figma-developer-mcp__*",
+      "mcp__user-mcp-video__*",
+      "mcp__user-smart-ui__*",
+      "Skill(update-config)",
+      "mcp__filesystem__read_text_file",
+      "mcp__filesystem__search_files",
+      "mcp__filesystem__directory_tree",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(where.exe git 2>$null; if \\(-not $?\\) { \"git not in PATH\" })",
+      "PowerShell(winget *)",
+      "PowerShell(git init *)",
+      "PowerShell(git *)",
+      "PowerShell(git count-objects *)",
+      "PowerShell(git rm *)",
+      "PowerShell(git add *)",
+      "PowerShell(Copy-Item *)"
+    ],
+    "defaultMode": "default"
+  }
+}

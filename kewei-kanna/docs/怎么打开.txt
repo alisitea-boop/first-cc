@@ -1,0 +1,12 @@
+康娜告白 · 打开方式（已从桌面收进项目）
+
+在线（手机/电脑浏览器）：
+  电脑版 https://harlequin-janaye-94.tiiny.site
+  手机版 https://peach-teri-97.tiiny.site
+
+本地：
+  双击 ..\love_for_kewei.html（电脑版）
+  双击 ..\love_for_kewei_mobile.html（手机版）
+
+快捷方式：
+  见 ..\shortcuts\ 文件夹（可再拖到桌面，需要时）
