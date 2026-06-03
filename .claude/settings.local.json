@@ -22,7 +22,9 @@
       "PowerShell(git count-objects *)",
       "PowerShell(git rm *)",
       "PowerShell(git add *)",
-      "PowerShell(Copy-Item *)"
+      "PowerShell(Copy-Item *)",
+      "PowerShell(Get-Content \"$env:APPDATA\\\\Claude\\\\claude_desktop_config.json\" -ErrorAction SilentlyContinue; Get-Content \"$env:USERPROFILE\\\\.claude\\\\settings.json\" -ErrorAction SilentlyContinue)",
+      "PowerShell(npm install -g @modelcontextprotocol/server-filesystem @lkbaba/mcp-server-gemini 2>&1)"
     ],
     "defaultMode": "default"
   }
