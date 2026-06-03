@@ -25,7 +25,12 @@
       "PowerShell(Copy-Item *)",
       "PowerShell(Get-Content \"$env:APPDATA\\\\Claude\\\\claude_desktop_config.json\" -ErrorAction SilentlyContinue; Get-Content \"$env:USERPROFILE\\\\.claude\\\\settings.json\" -ErrorAction SilentlyContinue)",
       "PowerShell(npm install -g @modelcontextprotocol/server-filesystem @lkbaba/mcp-server-gemini 2>&1)",
-      "PowerShell(gh auth status 2>&1)"
+      "PowerShell(gh auth status 2>&1)",
+      "PowerShell($base = \"C:\\\\Users\\\\huoyuchen\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\7c932d11-f6cc-4f91-96fd-887db8af03fd\\\\172e47dc-ae20-48bd-bce2-e27558f85419\\\\skills\\\\docx\"; \\(Get-Command pandoc -ErrorAction SilentlyContinue\\).Source; \\(Get-Command python -ErrorAction SilentlyContinue\\).Source; Test-Path \"$base\\\\scripts\\\\office\\\\unpack.py\")",
+      "PowerShell($base = \"C:\\\\Users\\\\huoyuchen\\\\AppData\\\\Roaming\\\\Claude\\\\local-agent-mode-sessions\\\\skills-plugin\\\\7c932d11-f6cc-4f91-96fd-887db8af03fd\\\\172e47dc-ae20-48bd-bce2-e27558f85419\\\\skills\\\\docx\"; python \"$base\\\\scripts\\\\office\\\\unpack.py\" \"C:\\\\Users\\\\huoyuchen\\\\Desktop\\\\《一条安达鲁狗》解说脚本-最终版_横版精排版.docx\" \"D:\\\\first cc\\\\.tmp_andalou\\\\\")",
+      "PowerShell($env:PYTHONUTF8=\"1\"; python \"D:\\\\first cc\\\\rewrite_visuals.py\")",
+      "PowerShell(Remove-Item -Recurse -Force \"D:\\\\first cc\\\\tmp_andalou\"; Remove-Item -Force \"D:\\\\first cc\\\\rewrite_visuals.py\"; Get-Item \"C:\\\\Users\\\\huoyuchen\\\\Desktop\\\\《一条安达鲁狗》解说脚本-画面优化版.docx\" | Select-Object Name, @{n='KB';e={[math]::Round\\($_.Length/1KB,1\\)}}, LastWriteTime)",
+      "PowerShell(gh pr list --head docs/improve-readme --state open --json url,number,title)"
     ],
     "defaultMode": "default"
   }
